@@ -39,13 +39,11 @@
         const text = userInput.value.trim();
         if (!text) return;
 
-        // User message UI mein dikhayein
         chatBox.innerHTML += `<div class="message user-msg">${text}</div>`;
         userInput.value = "";
         chatBox.scrollTop = chatBox.scrollHeight;
 
         try {
-            // Backend ko message bhejein
             const response = await fetch('/api/chat', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -53,7 +51,6 @@
             });
             const data = await response.json();
             
-            // Bot ka reply UI mein dikhayein
             chatBox.innerHTML += `<div class="message bot-msg">${data.reply}</div>`;
             chatBox.scrollTop = chatBox.scrollHeight;
         } catch (error) {
